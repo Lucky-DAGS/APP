@@ -1,0 +1,22 @@
+{
+    "name": "Dagta Rider Fare Calculator",
+    "short_name": "DagtaRider",
+    "start_url": "index.html",
+    "display": "standalone",
+    "background_color": "#000000",
+    "theme_color": "#ff0000",
+    "description": "Black & Red fare calculator for Dagta Rider services.",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
+

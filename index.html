@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dagta Rider Fare Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #000; /* Black background */
+            color: #fff;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background: #111; /* Darker black box */
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(255,0,0,0.3);
+            border: 1px solid red;
+        }
+        h2 {
+            text-align: center;
+            color: red;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid red;
+            border-radius: 5px;
+            background: #222;
+            color: white;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #ff5555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🏍 Dagta Rider Fare Calculator</h2>
+        <label>Base Fare (PHP):</label>
+        <input type="number" id="baseFare" step="0.01" oninput="calculateFare()">
+        
+        <label>Base KM:</label>
+        <input type="number" id="baseKm" step="0.01" oninput="calculateFare()">
+        
+        <label>Extra Rate per KM (PHP):</label>
+        <input type="number" id="extraRate" step="0.01" oninput="calculateFare()">
+        
+        <label>Distance (KM):</label>
+        <input type="number" id="distance" step="0.01" oninput="calculateFare()">
+        
+        <div class="result" id="result">Enter values above to see fare</div>
+    </div>
+
+    <script>
+        function calculateFare() {
+            let baseFare = parseFloat(document.getElementById("baseFare").value) || 0;
+            let baseKm = parseFloat(document.getElementById("baseKm").value) || 0;
+            let extraRate = parseFloat(document.getElementById("extraRate").value) || 0;
+            let distance = parseFloat(document.getElementById("distance").value) || 0;
+
+            let totalFare;
+            if (distance <= baseKm) {
+                totalFare = baseFare;
+            } else {
+                totalFare = baseFare + (extraRate * (distance - baseKm));
+            }
+
+            document.getElementById("result").innerHTML = `Total Fare: PHP ${totalFare.toFixed(2)}`;
+        }
+
+        // Register service worker
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("service-worker.js");
+        }
+    </script>
+</body>
+</html>
